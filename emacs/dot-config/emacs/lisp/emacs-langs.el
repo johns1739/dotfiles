@@ -130,6 +130,10 @@
   ;; Define in custom.el
   ;; (ledger-accounts-file "")
   ;; (ledger-schedule-file "")
+  :bind ( :map ledger-mode-map
+          ("C-c C-." . ledger-display-balance-at-point)
+          ("C-c C-n" . ledger-navigate-next-uncleared)
+          ("C-c C-p" . ledger-navigate-previous-uncleared))
   :hook
   (ledger-mode . whitespace-cleanup)
   (ledger-mode . ledger-flymake-enable)
