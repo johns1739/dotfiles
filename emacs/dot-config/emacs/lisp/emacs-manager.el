@@ -21,7 +21,7 @@
 (use-package exec-path-from-shell
   :demand ;; Must be loaded first before other packages.
   :if (or (daemonp)
-          (and (display-graphic-p) (memq window-system '(mac ns x pgtk))))
+          (and (display-graphic-p) (memq window-system '(neo mac ns x pgtk))))
   :custom
   (exec-path-from-shell-warn-duration-millis 1000)
   :config

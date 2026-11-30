@@ -638,6 +638,23 @@
   :disabled
   :commands (show-font-tabulated))
 
+(use-package tmr
+  :disabled ;; use org-pomodoro
+  :bind ( :map global-leader-map
+          ("o t" . tmr-tabulated-view))
+  :init
+  (defun tmr-speak-finished-timer (timer)
+    "Speak the description of finished TIMER, or a default message, via Kokoro."
+    (let ((description (tmr--timer-description timer)))
+      (tts-read (concat "Time is up!  " description))))
+  :custom
+  (tmr-timer-finished-functions
+   '(tmr-print-message-for-finished-timer
+     tmr-speak-finished-timer
+     tmr-acknowledge-minibuffer))
+  :config
+  (tmr-mode-line-mode t))
+
 (use-package trashed
   :disabled ;; Never used.
   :bind (:map global-leader-map

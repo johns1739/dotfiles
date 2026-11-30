@@ -293,6 +293,7 @@
   ;;            in a browser to generate a new "classic" token using
   ;;            the repo, user and read:org scopes
   ;; Run M-x auth-source-forget-all-cached (auth-source-forget-all-cached)
+  :after magit
   :commands (forge-dispatch)
   :custom
   (forge-database-file (expand-cache-path "forge/forge-database.sqlite")))
@@ -680,6 +681,13 @@
   (completion-pcm-leading-wildcard t)
   (completion-styles '(orderless basic)))
 
+(use-package org-pomodoro
+  :defer
+  :bind ( :map global-leader-map
+          ("n p" . org-pomodoro))
+  :custom
+  (org-pomodoro-format "~%s"))
+
 (use-package pinentry ;; allows for secure entry of passphrases requested by GnuPG
   :after magit
   :config
@@ -688,22 +696,6 @@
 (use-package spacious-padding
   :bind ( :map global-leader-map
           ("m P" . spacious-padding-mode)))
-
-(use-package tmr
-  :bind ( :map global-leader-map
-          ("o t" . tmr-tabulated-view))
-  :init
-  (defun tmr-speak-finished-timer (timer)
-    "Speak the description of finished TIMER, or a default message, via Kokoro."
-    (let ((description (tmr--timer-description timer)))
-      (tts-read (concat "Time is up!  " description))))
-  :custom
-  (tmr-timer-finished-functions
-   '(tmr-print-message-for-finished-timer
-     tmr-speak-finished-timer
-     tmr-acknowledge-minibuffer))
-  :config
-  (tmr-mode-line-mode t))
 
 (use-package vertico
   :demand
