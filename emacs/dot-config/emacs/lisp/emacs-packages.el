@@ -41,6 +41,7 @@
   :custom
   (bufferlo-mode-line nil)
   (bufferlo-kill-modified-buffers-policy 'retain-modified-kill-without-file-name)
+  (bufferlo-bookmark-frame-save-on-delete 'if-current)
   (bufferlo-bookmark-tab-save-on-close 'if-current)
   (bufferlo-bookmarks-save-at-emacs-exit 'all)
   (bufferlo-bookmarks-auto-save-interval 120)

@@ -87,7 +87,9 @@
     ("SPC" . switch-to-buffer)
     ("'" . mode-line-other-buffer)
     ("," . xref-go-back)
+    ("<" . xref-go-forward)
     ("." . xref-find-definitions)
+    (">" . xref-find-apropos)
     ("/" . xref-find-references)
     (":" . goto-line)
     (";" . scratch-buffer)
@@ -381,7 +383,8 @@
   :ensure nil
   :bind
   ( :map global-leader-map
-    ("k e" . eshell))
+    ("k e" . project-eshell)
+    ("k E" . eshell))
   :custom
   (eshell-history-size 100000)
   (eshell-hist-ignoredups t)
@@ -743,7 +746,9 @@
      (search category-keep)))
   (org-todo-keyword-faces
    '(("WIP" . (:foreground "spring green"))
-     ("ACTIVE" . (:foreground "spring green"))))
+     ("ACTIVE" . (:foreground "spring green"))
+     ("REVIEW" . (:foreground "indian red"))
+     ("BACKLOG" . (:foreground "dim grey"))))
   ;; https://orgmode.org/manual/Capture-templates.html
   (org-capture-templates
    `(("t" "Task" entry (file+headline "tasks.org" "Task") "* TODO %? \n%U\n" :empty-lines 1)
@@ -922,7 +927,7 @@
   (defun tab-bar-tab-name-format-hints-current-star (name tab index)
     (cond
      ((not tab-bar-tab-hints) name)
-     ((eq (car tab) 'current-tab) (concat "* " name))
+     ((eq (car tab) 'current-tab) (concat "→" name))
      (t (concat (format "%d " index) name))))
   :bind
   ( :map global-map
