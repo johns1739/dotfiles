@@ -55,7 +55,6 @@
     ("M-J" . duplicate-dwim)
     ("M-n" . forward-paragraph)
     ("M-p" . backward-paragraph)
-    ("M-o" . other-window)
     ("C-M-h" . mark-sexp)
     ("C-M-d" . delete-pair)
     ([remap kill-sentence]      . kill-sexp)
@@ -82,6 +81,7 @@
     (", F" . toggle-frame-fullscreen)
     (", R" . restart-emacs)
     (", f" . toggle-frame-maximized)
+    (", Q" . save-buffers-kill-terminal)
     (", r" . reload-emacs))
   ( :map goto-map
     ("SPC" . switch-to-buffer)
@@ -754,6 +754,9 @@
    `(("t" "Task" entry (file+headline "tasks.org" "Task") "* TODO %? \n%U\n" :empty-lines 1)
      ("n" "Note" entry (file+headline "notes.org" "Note") "* %?\n" :empty-lines 1)
      ("j" "Journal" entry (file+olp+datetree "journal.org") "* %?\n%T\n")))
+  :custom-face
+  (org-done ((t (:foreground "dim grey"))))
+  (org-headline-done ((t (:foreground "dim grey"))))
   :init
   (defun org-mode-setup ()
     (electric-indent-local-mode -1))
@@ -927,7 +930,7 @@
   (defun tab-bar-tab-name-format-hints-current-star (name tab index)
     (cond
      ((not tab-bar-tab-hints) name)
-     ((eq (car tab) 'current-tab) (concat "→" name))
+     ((eq (car tab) 'current-tab) (concat "→ " name))
      (t (concat (format "%d " index) name))))
   :bind
   ( :map global-map
@@ -990,6 +993,8 @@
   :bind ( :map global-map
           ([remap split-window-below] . split-window-below-and-jump)
           ([remap split-window-right] . split-window-right-and-jump)
+          ("M-o" . other-window)
+          ("M-O" . other-window-prefix)
           :map global-leader-map
           ("0" . delete-window)
           ("1" . delete-other-windows)
