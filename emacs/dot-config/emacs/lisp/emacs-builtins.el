@@ -480,9 +480,11 @@
     ("d V" . flymake-reporting-backends)
     ("d L" . flymake-show-project-diagnostics))
   :custom
+  (flymake-start-on-save-buffer t)
+  (flymake-no-changes-timeout 2)
   (flymake-indicator-type 'auto)
   (flymake-fringe-indicator-position 'left-fringe)
-  (flymake-show-diagnostics-at-end-of-line 'short)
+  (flymake-show-diagnostics-at-end-of-line nil)
   (flymake-margin-indicators-string
    `((error "!" compilation-error)
      (warning "?" compilation-warning)

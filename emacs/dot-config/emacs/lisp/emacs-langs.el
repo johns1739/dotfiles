@@ -21,7 +21,7 @@
   (with-eval-after-load 'eglot
     (add-to-list 'eglot-server-programs
                  '((c-mode c-ts-mode c++-mode c++-ts-mode objc-mode)
-                   . ("clangd" "--clang-tidy" "--background-index" "--completion-style=detailed")))))
+                   . ("clangd" "--background-index" "--completion-style=detailed")))))
 
 (use-package conf-mode
   :ensure nil
