@@ -77,7 +77,6 @@
     (", ," . open-custom-file)
     (", <" . open-packages-dired)
     (", =" . balance-windows-area)
-    (", c" . customize-group)
     (", F" . toggle-frame-fullscreen)
     (", R" . restart-emacs)
     (", f" . toggle-frame-maximized)
@@ -223,10 +222,11 @@
     ("i" . nil))
   :hook
   (calc-mode . meow-mode-off)
-  :custom
-  (calc-group-digits t)
-  (calc-window-height 12)
-  (calc-display-trail nil))
+  :config
+  ;; Calc mode vars are plain defvars (not defcustoms), so :custom won't apply.
+  (setq calc-group-digits t
+        calc-window-height 12
+        calc-display-trail nil))
 
 (use-package compile
   :ensure nil
@@ -267,6 +267,12 @@
   :hook
   (custom-mode . hl-line-mode)
   :bind ( :map global-leader-map
+          (", c g" . customize-group)
+          (", c m" . customize-mode)
+          (", c /" . customize-apropos)
+          (", c v" . customize-variable)
+          (", c o" . customize-option)
+          (", c t" . customize-themes)
           (", t" . load-theme)))
 
 (use-package dictionary
@@ -547,12 +553,12 @@
   :custom
   (hippie-expand-verbose t)
   (hippie-expand-try-functions-list
-   '(try-expand-dabbrev-visible
-     try-expand-list
+   '(try-expand-list
      try-expand-line
+     try-expand-line-all-buffers
+     try-expand-dabbrev-visible
      try-expand-dabbrev
      ;; try-expand-list-all-buffers
-     try-expand-line-all-buffers
      try-expand-dabbrev-all-buffers
      ;; try-expand-whole-kill ;; use M-y instead
      ;; try-expand-dabbrev-from-kill

@@ -15,6 +15,14 @@
       (ajrepl))
     (ajrepl-switch-to-repl)))
 
+(use-package c-ts-mode
+  :ensure nil
+  :config
+  (with-eval-after-load 'eglot
+    (add-to-list 'eglot-server-programs
+                 '((c-mode c-ts-mode c++-mode c++-ts-mode objc-mode)
+                   . ("clangd" "--clang-tidy" "--background-index" "--completion-style=detailed")))))
+
 (use-package conf-mode
   :ensure nil
   :hook
@@ -112,7 +120,6 @@
   :vc ( :url "https://github.com/sogaiu/janet-ts-mode" :rev :newest)
   :hook (janet-ts-mode . electric-pair-local-mode)
   :init
-  (add-to-list 'major-mode-remap-alist '(janet-mode . janet-ts-mode))
   (with-eval-after-load 'eglot
     (add-to-list 'eglot-server-programs `(janet-ts-mode "janet-lsp"))))
 
