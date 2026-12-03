@@ -827,17 +827,16 @@
   :bind
   ( :map project-prefix-map
     ("SPC" . project-switch-to-buffer)
+    ("0" . project-kill-buffers)
     ("R" . project-remember-project)
     ("r" . project-remember-projects-under)
     ("%" . project-query-replace-regexp)
     ("d" . project-dired)
     ("y" . project-copy-directory)
     ("D" . project-find-dir)
-    ("K" . project-kill-buffers)
     ("U" . project-forget-project)
     ("u" . project-forget-projects-under)
-    ("z" . project-forget-zombie-projects)
-    ("P" . project-remember-projects-under))
+    ("z" . project-forget-zombie-projects))
   :custom
   (project-list-file (expand-cache-path "projects"))
   (project-switch-commands
@@ -1034,8 +1033,7 @@
   :config
   ;; terminal-like display settings
   (add-to-list 'display-buffer-alist
-               '((or (derived-mode . comint-mode)
-                     (derived-mode . ghostel-mode)
+               '((or (derived-mode . ghostel-mode)
                      (derived-mode . eshell-mode))
                  (display-buffer-reuse-mode-window)
                  (inhibit-same-window . t))))

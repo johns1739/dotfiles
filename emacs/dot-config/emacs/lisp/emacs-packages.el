@@ -47,7 +47,9 @@
           ([remap ibuffer] . bufferlo-ibuffer)
           :map global-leader-map
           ("SPC" . bufferlo-switch-to-buffer)
-          ("C-SPC" . bufferlo-find-buffer-switch))
+          ("C-SPC" . bufferlo-find-buffer-switch)
+          :map project-prefix-map
+          ("1" . bufferlo-isolate-project))
   :custom
   (bufferlo-mode-line nil)
   (bufferlo-kill-modified-buffers-policy 'retain-modified-kill-without-file-name)
