@@ -1029,14 +1029,7 @@
   (defun split-window-right-and-jump ()
     "Split window right and jump to it."
     (interactive)
-    (select-window (split-window-right)))
-  :config
-  ;; terminal-like display settings
-  (add-to-list 'display-buffer-alist
-               '((or (derived-mode . ghostel-mode)
-                     (derived-mode . eshell-mode))
-                 (display-buffer-reuse-mode-window)
-                 (inhibit-same-window . t))))
+    (select-window (split-window-right))))
 
 (use-package wdired
   :ensure nil

@@ -723,14 +723,6 @@
   (vertico-posframe-poshandler #'posframe-poshandler-frame-center)
   (vertico-posframe-min-width fill-column))
 
-(use-package visual-fill-column ;; wrap at fill-column boundary.
-  :defer
-  ;; (visual-fill-column-center-text t) ;; Conflicts & hides diff-hl's margins
-  :init
-  (add-hook 'visual-line-mode-hook #'visual-fill-column-for-vline)
-  :custom
-  (split-window-preferred-function #'visual-fill-column-split-window-sensibly))
-
 (use-package visual-replace
   :bind ( ([remap query-replace] . visual-replace)
           ([remap query-replace-regexp] . visual-replace-regexp)

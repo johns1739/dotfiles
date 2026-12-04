@@ -729,6 +729,15 @@
   :config
   (global-undo-tree-mode 1))
 
+(use-package visual-fill-column ;; wrap at fill-column boundary.
+  :disabled ;; doesn't look good when
+  :defer
+  ;; (visual-fill-column-center-text t) ;; Conflicts & hides diff-hl's margins
+  :init
+  (add-hook 'visual-line-mode-hook #'visual-fill-column-for-vline)
+  :custom
+  (split-window-preferred-function #'visual-fill-column-split-window-sensibly))
+
 (use-package vterm
   :disabled
   ;; prefer ghostel
