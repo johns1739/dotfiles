@@ -1,8 +1,7 @@
 .PHONY: \
+	install-packages \
 	install-apt-packages \
 	install-brew-packages \
-	install-brew-cask \
-	install-brew-emacs \
 	install-scripts \
 	install-janet-deps \
 	install-cargo \
@@ -40,6 +39,7 @@ PACKAGES += ledger				 # Ledger
 BREW_PACKAGES += libgccjit		 # GCC JIT library for Emacs native-comp
 # APT_PACKAGES += libgccjit		 # GCC JIT library for Emacs native-comp
 PACKAGES += mpv					 # Command-line media player
+PACKAGES += neomutt				 # Local mail client
 PACKAGES += ripgrep				 # Fast recursive grep
 PACKAGES += socat				 # Dependency for emacs-mcp-server
 BREW_PACKAGES += sox			 # Emacs whisper recording (ffmpeg avfoundation drops audio)
@@ -48,23 +48,28 @@ BREW_PACKAGES += tlrc			 # tldr client for simplified man pages
 # APT_PACKAGES += tlrc			 # tldr client for simplified man pages
 BREW_PACKAGES += tree-sitter	 # Incremental parser for syntax highlighting
 APT_PACKAGES += tree-sitter-cli  # Incremental parser for syntax highlighting
+APT_PACKAGES += ufw				 # Firewall
 PACKAGES += zoxide				 # Smarter cd that learns frequent dirs
+
+UNAME_S := $(shell uname -s)
+
+install-packages:
+ifeq ($(UNAME_S),Darwin)
+	$(MAKE) install-brew-packages
+else ifeq ($(UNAME_S),Linux)
+	$(MAKE) install-apt-packages
+else
+	$(error Unsupported OS: $(UNAME_S))
+endif
+
+BREW_CASKS += font-jetbrains-mono-nerd-font  # JetBrains Mono patched with Nerd Font icons
+BREW_CASKS += ghostty                        # GPU-accelerated terminal emulator
+BREW_CASKS += d12frosted/emacs-plus/emacs-plus-app  # Emacs Plus app (auto-taps d12frosted/emacs-plus)
 
 install-brew-packages:
 	brew update
 	brew install -yv --quiet $(BREW_PACKAGES) $(PACKAGES)
-
-BREW_CASKS += font-jetbrains-mono-nerd-font  # JetBrains Mono patched with Nerd Font icons
-BREW_CASKS += ghostty                        # GPU-accelerated terminal emulator
-
-install-brew-cask:
-	brew update
 	brew install --cask $(BREW_CASKS)
-
-install-brew-emacs:
-	brew tap d12frosted/emacs-plus
-	brew update
-	brew install -y emacs-plus
 
 install-apt-packages:
 	apt-get update
@@ -81,7 +86,7 @@ install-cargo:
 install-cargo-deps:
 	cargo install emacs-lsp-booster
 
-CONFIGS := claude emacs fish ghostty git psql
+CONFIGS := claude emacs fish ghostty git psql neomutt
 FOLDED_CONFIGS := emacs-snippets # To fold means to symlink to folder.
 
 install-configs:
