@@ -515,28 +515,29 @@
 
 (use-package org-roam
   :disabled ;; never really used, denote simpler and easier to understand
-  :commands (org-roam-node-find)
+  :commands (org-roam-alias-add org-roam-tag-add) ; not autoloaded upstream
   :init
-  (defun org-roam-setup-directory ()
-    (setopt org-roam-directory (expand-file-name "org-roam/" org-directory))
-    (make-directory org-roam-directory t)
-    (org-roam-db-autosync-mode))
+  ;; Bind on org load, not org-roam load, so they work before any roam command runs.
+  (with-eval-after-load 'org
+    (bind-keys :map org-mode-map
+               ("C-c n i" . org-roam-node-insert)
+               ("C-c n k" . org-roam-extract-subtree)
+               ("C-c n ;" . org-roam-alias-add)
+               ("C-c n :" . org-roam-tag-add)
+               ("C-c n w" . org-roam-refile)))
   :bind
   ( :map global-leader-map
     ("n n" . org-roam-node-find)
-    ("n N" . org-roam-capture)
-    :map org-mode-map
-    ("C-c n i" . org-roam-node-insert)
-    ("C-c n k" . org-roam-extract-subtree)
-    ("C-c n ;" . org-roam-alias-add)
-    ("C-c n :" . org-roam-tag-add)
-    ("C-c n w" . org-roam-refile))
+    ("n N" . org-roam-capture))
   :custom
   (org-roam-db-location (expand-cache-path "org-roam/org-roam.db"))
   (org-roam-completion-everywhere t)
   (org-roam-node-display-template (concat "${title:*} " (propertize "${tags:12}" 'face 'org-tag)))
   :config
-  (org-roam-setup-directory))
+  ;; org-directory is only bound once org loads, which org-roam requires.
+  (setopt org-roam-directory (expand-file-name "org-roam/" org-directory))
+  (make-directory org-roam-directory :parents)
+  (org-roam-db-autosync-mode))
 
 (use-package org-superstar
   :disabled ;; vanity
