@@ -17,6 +17,7 @@
 
 (use-package c-ts-mode
   :ensure nil
+  :mode "\\.[ch]\\'"
   :config
   (with-eval-after-load 'eglot
     (add-to-list 'eglot-server-programs

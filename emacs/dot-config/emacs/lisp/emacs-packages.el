@@ -459,6 +459,7 @@
   (jinx-delay 0.5))
 
 (use-package keychain-environment
+  :disabled
   :if (eq system-type 'darwin) ;; macos
   :config
   (keychain-refresh-environment))
