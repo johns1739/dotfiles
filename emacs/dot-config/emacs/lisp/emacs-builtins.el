@@ -752,19 +752,11 @@
    '((agenda habit-down time-up urgency-down category-keep)
      (todo deadline-up habit-up urgency-down category-keep) ;; better to not keep tasks jumping around.
      (search category-keep)))
-  (org-todo-keyword-faces
-   '(("WIP" . (:foreground "spring green"))
-     ("ACTIVE" . (:foreground "spring green"))
-     ("REVIEW" . (:foreground "indian red"))
-     ("BACKLOG" . (:foreground "dim grey"))))
   ;; https://orgmode.org/manual/Capture-templates.html
   (org-capture-templates
    `(("t" "Task" entry (file+headline "tasks.org" "Task") "* TODO %? \n%U\n" :empty-lines 1)
      ("n" "Note" entry (file+headline "notes.org" "Note") "* %?\n" :empty-lines 1)
      ("j" "Journal" entry (file+olp+datetree "journal.org") "* %?\n%T\n")))
-  :custom-face
-  (org-done ((t (:foreground "dim grey"))))
-  (org-headline-done ((t (:foreground "dim grey"))))
   :init
   (defun org-mode-setup ()
     (electric-indent-local-mode -1))

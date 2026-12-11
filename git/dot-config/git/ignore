@@ -9,6 +9,8 @@ REVIEW-*.md
 IMPLEMENT-OUTPUT*.md
 review-report*.md
 implement-report*.md
+planning-report*.md
 .DS_Store
 
 **/.claude/settings.local.json
+.captures/

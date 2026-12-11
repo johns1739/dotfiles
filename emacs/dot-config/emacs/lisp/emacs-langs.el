@@ -187,6 +187,9 @@
   :config
   (pdf-tools-install :no-ask nil :no-error))
 
+(use-package protobuf-mode
+  :mode "\\.proto\\'")
+
 (use-package python
   :ensure nil
   :mode ("\\.py\\'" . python-ts-mode)
