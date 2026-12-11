@@ -667,11 +667,11 @@
   (Man-notify-method 'aggressive) ; show and select the Man window
   (Man-width-max nil))
 
-(use-package minibuffer
+(use-package minibuffer ;; and completion
   :ensure nil
   :defer
   :custom
-  (enable-recursive-minibuffers t)
+  (enable-recursive-minibuffers nil)
   (read-buffer-completion-ignore-case t)
   (read-file-name-completion-ignore-case t)
   (completion-eager-update t)

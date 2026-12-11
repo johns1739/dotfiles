@@ -97,8 +97,7 @@
   (defun claude-code-ide-dwim-global ()
     "Start or switch to a Claude Code IDE session not tied to a project."
     (interactive)
-    (let ((default-directory (file-name-as-directory
-                              (expand-file-name claude-code-ide-global-directory)))
+    (let ((default-directory (file-name-as-directory (expand-file-name claude-code-ide-global-directory)))
           (project-find-functions nil))
       (claude-code-ide-dwim)))
   :custom
