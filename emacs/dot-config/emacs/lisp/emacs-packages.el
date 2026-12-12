@@ -740,7 +740,10 @@
   (visual-replace-keep-initial-position t))
 
 (use-package vundo
-  :bind ( ("C-x u" . vundo)))
+  :bind ( ("C-x u" . vundo))
+  :hook
+  (vundo-pre-enter . meow-mode-off)
+  (vundo-post-exit . meow-mode))
 
 (use-package web-server ;; GNU ELPA build lacks `ws-process' needed by claude-code-ide
   :vc (:url "https://github.com/eschulte/emacs-web-server" :branch "master")
