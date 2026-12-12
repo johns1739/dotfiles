@@ -425,6 +425,9 @@
   :config
   (require 'gptel))
 
+(use-package mixed-pitch ;; prose in variable-pitch, code/tables in fixed-pitch
+  :hook ((org-mode markdown-mode Info-mode) . mixed-pitch-mode))
+
 (use-package helpful
   :bind (([remap describe-function] . helpful-callable)
          ([remap describe-command] . helpful-command)

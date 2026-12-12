@@ -3,6 +3,7 @@
 # Environment Specific Customizations
 # command = /opt/homebrew/bin/fish
 # working-directory = ~/Projects
+# font-family = "Iosevka Term"
 # font-size = 14
 # theme = dark:Arthur,light:Dawnfox
 # background-opacity = 1

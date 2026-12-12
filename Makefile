@@ -63,6 +63,9 @@ else
 endif
 
 BREW_CASKS += font-jetbrains-mono-nerd-font  # JetBrains Mono patched with Nerd Font icons
+BREW_CASKS += font-iosevka					 # Iosevka (monospace, fixed-pitch)
+BREW_CASKS += font-iosevka-aile				 # Iosevka Aile (sans-serif, variable-pitch)
+BREW_CASKS += font-iosevka-etoile			 # Iosevka Etoile (serif, variable-pitch)
 BREW_CASKS += ghostty                        # GPU-accelerated terminal emulator
 BREW_CASKS += d12frosted/emacs-plus/emacs-plus-app  # Emacs Plus app (auto-taps d12frosted/emacs-plus)
 
