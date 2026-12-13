@@ -697,10 +697,7 @@
   (org-agenda-mode . hl-line-mode)
   :bind
   ( :map global-leader-map
-    ("n '" . org-capture-goto-last-stored)
     ("n a" . org-agenda)
-    ("n k" . org-capture)
-    ("n K" . org-capture-goto-target)
     ("n L" . org-store-link)
     ("n m" . org-mark-ring-goto)
     ("n s" . consult-org-grep)
@@ -752,11 +749,6 @@
    '((agenda habit-down time-up urgency-down category-keep)
      (todo deadline-up habit-up urgency-down category-keep) ;; better to not keep tasks jumping around.
      (search category-keep)))
-  ;; https://orgmode.org/manual/Capture-templates.html
-  (org-capture-templates
-   `(("t" "Task" entry (file+headline "tasks.org" "Task") "* TODO %? \n%U\n" :empty-lines 1)
-     ("n" "Note" entry (file+headline "notes.org" "Note") "* %?\n" :empty-lines 1)
-     ("j" "Journal" entry (file+olp+datetree "journal.org") "* %?\n%T\n")))
   :init
   (defun org-mode-setup ()
     (electric-indent-local-mode -1))
@@ -780,6 +772,20 @@
   (org-babel-do-load-languages
    'org-babel-load-languages
    '((shell . t))))
+
+(use-package org-capture
+  :ensure nil
+  :bind ( :map global-leader-map
+          ("n '" . org-capture-goto-last-stored)
+          ("n k" . org-capture)
+          ("n K" . org-capture-goto-target))
+  :commands (org-capture org-capture-goto-target)
+  :custom
+  ;; https://orgmode.org/manual/Capture-templates.html
+  (org-capture-templates
+   `(("t" "Task" entry (file+headline "tasks.org" "Task") "* TODO %? \n%U\n" :empty-lines 1)
+     ("n" "Note" entry (file+headline "notes.org" "Note") "* %?\n" :empty-lines 1)
+     ("j" "Journal" entry (file+olp+datetree "journal.org") "* %?\n%T\n"))))
 
 (use-package org-id
   :ensure nil

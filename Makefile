@@ -38,6 +38,7 @@ PACKAGES += jq					 # Command-line JSON processor
 PACKAGES += ledger				 # Ledger
 BREW_PACKAGES += libgccjit		 # GCC JIT library for Emacs native-comp
 # APT_PACKAGES += libgccjit		 # GCC JIT library for Emacs native-comp
+BREW_PACKAGES += libgit2		 # Git C library (used by delta)
 PACKAGES += mpv					 # Command-line media player
 PACKAGES += neomutt				 # Local mail client
 PACKAGES += ripgrep				 # Fast recursive grep
