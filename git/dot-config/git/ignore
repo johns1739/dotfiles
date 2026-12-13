@@ -3,13 +3,8 @@
 /.agent-shell/
 Gemfile.local
 Gemfile.local.lock
-REVIEW-OUTPUT*.md
 REVIEW.md
-REVIEW-*.md
-IMPLEMENT-OUTPUT*.md
-review-report*.md
-implement-report*.md
-planning-report*.md
+[0-9]*-*-report.md
 .DS_Store
 
 **/.claude/settings.local.json

@@ -6,16 +6,17 @@
   :custom
   (aw-scope (if (daemonp) 'frame 'visible))
   (aw-dispatch-when-more-than 2)
-  (aw-dispatch-alist
-   '((?k aw-delete-window "Delete Window")
-     (?m aw-swap-window "Swap Windows")
-     (?M aw-move-window "Move Window")
-     (?c aw-copy-window "Copy Window")
-     (?' aw-flip-window)
-     (?b aw-switch-buffer-other-window "Switch Buffer Other Window")
-     (?K delete-other-windows "Delete Other Windows")
-     (?T aw-transpose-frame "Transpose Frame")
-     (?? aw-show-dispatch-help))))
+  :config
+  (setq aw-dispatch-alist ;; defvar, not a defcustom
+        '((?k aw-delete-window "Delete Window")
+          (?m aw-swap-window "Swap Windows")
+          (?M aw-move-window "Move Window")
+          (?c aw-copy-window "Copy Window")
+          (?' aw-flip-window)
+          (?b aw-switch-buffer-other-window "Switch Buffer Other Window")
+          (?K delete-other-windows "Delete Other Windows")
+          (?T aw-transpose-frame "Transpose Frame")
+          (?? aw-show-dispatch-help))))
 
 (use-package avy
   :bind (([remap goto-line] . avy-goto-line)
