@@ -895,6 +895,14 @@
   (register-use-preview 'traditional)
   (register-preview-delay 0.5))
 
+(use-package rmail
+  :ensure nil
+  :bind ( :map global-leader-map
+          ("o m" . rmail)
+          ("o M" . rmail-summary))
+  :commands (rmail rmail-summary)
+  :hook (rmail-show-message . goto-address-mode))
+
 (use-package savehist
   :ensure nil
   :custom
