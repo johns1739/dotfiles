@@ -509,6 +509,14 @@
   :config
   (global-org-modern-mode))
 
+(use-package org-pomodoro
+  :disabled ;; not really used
+  :defer
+  :bind ( :map global-leader-map
+          ("n p" . org-pomodoro))
+  :custom
+  (org-pomodoro-format "~%s"))
+
 (use-package org-remark
   :disabled ;; does not work smoothly as expected
   :after org)
@@ -542,6 +550,11 @@
 (use-package org-superstar
   :disabled ;; vanity
   :hook (org-mode . org-superstar-mode))
+
+(use-package org-tidy
+  :disabled ;; Weirdness in navigation
+  :hook
+  (org-mode . org-tidy-mode))
 
 (use-package paredit
   :disabled ;; auto formats that conflicts with lang's formatting.

@@ -551,7 +551,7 @@
   :ensure nil
   :bind
   ( :map global-map
-    ("M-i" . hippie-expand))
+    ("M-I" . hippie-expand))
   :custom
   (hippie-expand-verbose t)
   (hippie-expand-try-functions-list
@@ -667,6 +667,17 @@
   (Man-notify-method 'aggressive) ; show and select the Man window
   (Man-width-max nil))
 
+(use-package midnight
+  ;; (clean-buffer-list)
+  ;; custom: (midnight-mode 1)
+  :defer
+  :ensure nil
+  :custom
+  (midnight-delay "4:30am")              ; when it runs: a time string, or seconds after midnight
+  (clean-buffer-list-delay-general 3)    ; kill buffers left untouched for this many days
+  (clean-buffer-list-delay-special 3600) ; same for "special" buffers, in seconds
+  (clean-buffer-list-kill-regexps '("^\\*Help\\*" "^\\*Man " "^\\*eldoc")))
+
 (use-package minibuffer ;; and completion
   :ensure nil
   :defer
@@ -687,7 +698,7 @@
   ;; (completion-preview-mode t) ;; mode-map conflicts with regular completion
   :bind
   ( :map global-map
-    ("M-I" . completion-at-point)))
+    ("M-i" . completion-at-point)))
 
 (use-package org ;; org-mode
   :ensure nil
@@ -783,8 +794,8 @@
   :custom
   ;; https://orgmode.org/manual/Capture-templates.html
   (org-capture-templates
-   `(("t" "Task" entry (file+headline "tasks.org" "Task") "* TODO %? \n%U\n" :empty-lines 1)
-     ("n" "Note" entry (file+headline "notes.org" "Note") "* %?\n" :empty-lines 1)
+   `(("t" "Task" entry (file+headline "tasks.org" "Task") "* TODO %? \n%U\n" :empty-lines 2)
+     ("n" "Note" entry (file+headline "notes.org" "Note") "* %?\n" :empty-lines 2)
      ("j" "Journal" entry (file+olp+datetree "journal.org") "* %?\n%T\n"))))
 
 (use-package org-id

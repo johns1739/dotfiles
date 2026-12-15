@@ -321,6 +321,7 @@
   (format-all-show-errors 'errors))
 
 (use-package ghostel
+  ;; NOTE: completion/hippie expansion doesn't work well.
   :vc (:url "https://github.com/dakra/ghostel" :lisp-dir "lisp" :rev :newest)
   :bind ( ([remap eshell] . ghostel)
           ([remap project-eshell] . ghostel-project)
@@ -697,13 +698,6 @@
   (completion-category-overrides '((file (styles partial-completion))))
   (completion-pcm-leading-wildcard t)
   (completion-styles '(orderless basic)))
-
-(use-package org-pomodoro
-  :defer
-  :bind ( :map global-leader-map
-          ("n p" . org-pomodoro))
-  :custom
-  (org-pomodoro-format "~%s"))
 
 (use-package pinentry ;; allows for secure entry of passphrases requested by GnuPG
   :after magit
