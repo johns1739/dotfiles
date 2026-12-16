@@ -898,8 +898,7 @@
 (use-package rmail
   :ensure nil
   :bind ( :map global-leader-map
-          ("o m" . rmail)
-          ("o M" . rmail-summary))
+          ("o m" . rmail))
   :commands (rmail rmail-summary)
   :hook (rmail-show-message . goto-address-mode))
 
