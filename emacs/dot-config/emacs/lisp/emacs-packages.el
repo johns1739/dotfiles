@@ -12,7 +12,7 @@
           (?m aw-swap-window "Swap Windows")
           (?M aw-move-window "Move Window")
           (?c aw-copy-window "Copy Window")
-          (?' aw-flip-window)
+          (?o aw-flip-window)
           (?b aw-switch-buffer-other-window "Switch Buffer Other Window")
           (?K delete-other-windows "Delete Other Windows")
           (?T aw-transpose-frame "Transpose Frame")

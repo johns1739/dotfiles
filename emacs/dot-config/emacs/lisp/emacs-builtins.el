@@ -52,7 +52,7 @@
     ("M-u" . upcase-dwim)
     ("M-c" . capitalize-dwim)
     ("M-j" . join-line)
-    ("M-J" . duplicate-dwim)
+    ("M-J" . duplicate-line) ;; duplicate-dwim unexpectedly copies selected regions
     ("M-n" . forward-paragraph)
     ("M-p" . backward-paragraph)
     ("C-M-h" . mark-sexp)
@@ -899,8 +899,46 @@
   :ensure nil
   :bind ( :map global-leader-map
           ("o m" . rmail))
-  :commands (rmail rmail-summary)
-  :hook (rmail-show-message . goto-address-mode))
+  :hook (rmail-show-message . goto-address-mode)
+  :custom
+  (rmail-summary-address-width 12)
+  (rmail-summary-line-count-flag nil)
+  (rmail-summary-recipient-function #'rmail-summary-recipient-me)
+  :config
+  (defconst rmail-summary-date-width 13
+    "Width of the summary date column; fits \"12/31 12:00pm\".")
+  (defun rmail-summary-reformat (summary)
+    "Show SUMMARY's date as 3:00am today, 12/8 3:00am this year, else
+12/8/2025 3:00am, and left-align its address."
+    (let* ((date (mail-fetch-field "date"))
+           (time (and date (ignore-errors (date-to-time date))))
+           (stamp (if (null time)
+                      (substring (car summary) 0 6)
+                    (format-time-string
+                     (concat (cond ((= (time-to-days time) (time-to-days nil)) "")
+                                   ((equal (format-time-string "%Y" time)
+                                           (format-time-string "%Y"))
+                                    "%-m/%-d ")
+                                   (t "%-m/%-d/%Y "))
+                             "%-I:%M%#p")
+                     time))))
+      (cons (concat (string-pad stamp rmail-summary-date-width) "  "
+                    (string-pad (string-trim-left (substring (car summary) 8))
+                                rmail-summary-address-width))
+            (cdr summary))))
+  (advice-add 'rmail-header-summary :filter-return #'rmail-summary-reformat)
+  (defun rmail-summary-recipient-me (to)
+    "Return \"me\" when TO is only my login, else its stripped addresses."
+    (let ((addr (rmail-summary-recipient-strip-quoted-names to))
+          (pattern (format "\\`%s\\(@[^,]*\\)?\\'" (regexp-quote (user-login-name)))))
+      (if (string-match-p pattern addr) "me" addr)))
+  (require 'message)                    ; for `message-header-subject'
+  (setq rmail-summary-font-lock-keywords
+        `(("^ *[0-9]+D.*" . font-lock-string-face) ; deleted
+          ("^ *[0-9]+-.*" . font-lock-type-face) ; unread
+          (,(format "^ *[0-9]+[^D-] \\(.\\{%d\\}\\)" rmail-summary-date-width) 1 font-lock-keyword-face)
+          (,(format "^ *[0-9]+[^D-] .\\{%d\\}  .\\{%d\\}  \\(.*\\)" rmail-summary-date-width rmail-summary-address-width) 1 'message-header-subject)
+          ("{ \\([^\n}]+\\) }" 1 font-lock-comment-face))))
 
 (use-package savehist
   :ensure nil
