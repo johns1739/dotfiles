@@ -740,6 +740,7 @@
   (org-confirm-babel-evaluate nil)
   (org-deadline-warning-days 14)
   (org-directory "~/Documents/notes")
+  (org-enforce-todo-dependencies t)
   (org-src-content-indentation 0)
   (org-fold-catch-invisible-edits 'show-and-error)
   (org-hide-block-startup t)
@@ -901,6 +902,7 @@
           ("o m" . rmail))
   :hook (rmail-show-message . goto-address-mode)
   :custom
+  (rmail-confirm-expunge nil)
   (rmail-summary-address-width 12)
   (rmail-summary-line-count-flag nil)
   (rmail-summary-recipient-function #'rmail-summary-recipient-me)

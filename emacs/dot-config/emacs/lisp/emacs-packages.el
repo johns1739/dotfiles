@@ -747,8 +747,7 @@
 (use-package whisper ;; Speech-To-Text; STT
   :vc (:url "https://github.com/natrys/whisper.el" :branch "master")
   :bind ( :map global-map
-          ("<f8>" . whisper-claude)
-          ("<f9>" . whisper-run))
+          ("<f8>" . whisper-run))
   :custom
   (whisper-install-directory (expand-cache-path "whisper/install/"))
   (whisper-model "medium.en")
