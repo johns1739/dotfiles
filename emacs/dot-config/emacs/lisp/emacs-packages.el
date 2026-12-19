@@ -58,6 +58,7 @@
   (bufferlo-bookmark-tab-save-on-close 'if-current)
   (bufferlo-bookmarks-save-at-emacs-exit 'all)
   (bufferlo-bookmarks-auto-save-interval 120)
+  (tab-bar-new-tab-choice #'bufferlo-create-local-scratch-buffer)
   :config
   (with-eval-after-load 'consult
     (setq consult-buffer-list-function #'bufferlo-local-buffers))
@@ -747,12 +748,12 @@
 (use-package whisper ;; Speech-To-Text; STT
   :vc (:url "https://github.com/natrys/whisper.el" :branch "master")
   :bind ( :map global-map
-          ("<f8>" . whisper-run))
+          ("<f9>" . whisper-run))
   :custom
   (whisper-install-directory (expand-cache-path "whisper/install/"))
   (whisper-model "medium.en")
   (whisper-language "en")
-  (whisper-recording-timeout 60)
+  (whisper-recording-timeout 300) ;; 5 min
   (whisper-return-cursor 'start)
   (whisper-return-cursor-to-start nil) ;; allows me to keep typing
   (whisper-use-threads (1- (num-processors)))

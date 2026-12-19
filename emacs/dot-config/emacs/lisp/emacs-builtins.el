@@ -67,7 +67,6 @@
     ("m F" . auto-fill-mode)
     ("m v" . visual-line-mode)
     ;; Open Apps
-    ("o d" . diff)
     ("o c" . calendar)
     ;; Copy/Paste
     ("y F" . copy-absolute-file-name)
@@ -294,6 +293,10 @@
   (diff-font-lock-syntax 'hunk-also)
   (diff-font-lock-prettify nil)
   :bind
+  ( :map global-leader-map
+    ("o d d" . diff-buffers)
+    ("o d f" . diff)
+    ("o d b" . diff-backup))
   ( :map diff-mode-map
     ("M-o" . nil)))
 
@@ -374,8 +377,9 @@
   (ediff-window-setup-function #'ediff-setup-windows-plain)
   :bind
   ( :map global-leader-map
-    ("o D" . ediff-files)
-    ("o E" . ediff-buffers))
+    ("o d D" . ediff-buffers)
+    ("o d F" . ediff-files)
+    ("o d B" . ediff-backup))
   :config
   (advice-add 'ediff-window-display-p :override #'ignore))
 
@@ -443,7 +447,7 @@
   (remote-file-name-inhibit-locks t)
   (remote-file-name-inhibit-auto-save-visited t)
   :init
-  (defvar buffer-backed-up-interval (* 60 10) ;; every 10m
+  (defvar buffer-backed-up-interval (* 60 20) ;; every 20m
     "Interval seconds to backup files")
   (defvar buffer-backed-up-timestamp nil
     "Time of the last backup of this buffer.")
