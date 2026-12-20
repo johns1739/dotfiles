@@ -816,19 +816,22 @@ With an active region, replace it and use its text as the default description."
     (interactive)
     (let* ((region (and (use-region-p)
                         (cons (copy-marker (region-beginning)) (copy-marker (region-end)))))
-           (headings (org-map-entries
-                      (lambda ()
-                        (cons (org-format-outline-path (org-get-outline-path t) most-positive-fixnum nil "/")
-                              (point-marker)))))
-           (choice (completing-read "Link to heading: " headings nil t))
-           (marker (cdr (assoc choice headings)))
-           (id (org-with-point-at marker (org-id-get-create)))
-           (title (if region
-                      (buffer-substring-no-properties (car region) (cdr region))
-                    (org-with-point-at marker
-                      (substring-no-properties
-                       (org-link-display-format (org-get-heading t t t t))))))
-           (description (read-string "Description: " title)))
+           (headings (let ((seen (make-hash-table :test #'equal)))
+                       (org-map-entries
+                        (lambda ()
+                          (let* ((title (substring-no-properties
+                                         (org-link-display-format (org-get-heading t t t t))))
+                                 (n (cl-incf (gethash title seen 0))))
+                            ;; Suffix duplicates so each stays selectable
+                            (list (if (> n 1) (format "%s <%d>" title n) title)
+                                  title
+                                  (point-marker)))))))
+           (heading (assoc (completing-read "Link to heading: " headings nil t) headings))
+           (id (org-with-point-at (nth 2 heading) (org-id-get-create)))
+           (description (read-string "Description: "
+                                     (if region
+                                         (buffer-substring-no-properties (car region) (cdr region))
+                                       (nth 1 heading)))))
       (when region
         (delete-region (car region) (cdr region))
         (goto-char (car region)))
