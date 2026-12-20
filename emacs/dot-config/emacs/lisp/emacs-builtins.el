@@ -806,6 +806,25 @@
 (use-package org-id
   :ensure nil
   :defer
+  :commands (org-insert-heading-link)
+  :bind ( :map org-mode-map
+          ("C-c l" . org-insert-heading-link))
+  :init
+  (defun org-insert-heading-link ()
+    "Select a heading in the current buffer and insert an Org link to it."
+    (interactive)
+    (let* ((headings (org-map-entries
+                      (lambda ()
+                        (cons (org-format-outline-path (org-get-outline-path t) most-positive-fixnum nil "/")
+                              (point-marker)))))
+           (choice (completing-read "Link to heading: " headings nil t))
+           (marker (cdr (assoc choice headings)))
+           (id (org-with-point-at marker (org-id-get-create)))
+           (title (org-with-point-at marker
+                    (substring-no-properties
+                     (org-link-display-format (org-get-heading t t t t)))))
+           (description (read-string "Description: " title)))
+      (insert (org-link-make-string (concat "id:" id) description))))
   :custom
   (org-id-track-globally t)
   (org-id-link-to-org-use-id 'create-if-interactive-and-no-custom-id)
