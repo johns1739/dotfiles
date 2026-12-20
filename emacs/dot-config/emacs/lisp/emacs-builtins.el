@@ -806,9 +806,10 @@
 (use-package org-id
   :ensure nil
   :defer
-  :commands (org-insert-heading-link)
+  :commands (org-insert-heading-link org-heading-backlinks)
   :bind ( :map org-mode-map
-          ("C-c l" . org-insert-heading-link))
+          ("C-c l" . org-insert-heading-link)
+          ("C-c b" . org-heading-backlinks))
   :init
   (defun org-insert-heading-link ()
     "Select a heading in the current buffer and insert an Org link to it.
@@ -816,12 +817,18 @@ With an active region, replace it and use its text as the default description."
     (interactive)
     (let* ((region (and (use-region-p)
                         (cons (copy-marker (region-beginning)) (copy-marker (region-end)))))
-           (headings (org-map-entries
-                      (lambda ()
-                        (cons (org-format-outline-path (org-get-outline-path t) most-positive-fixnum nil "/")
-                              (point-marker)))))
-           (choice (completing-read "Link to heading: " headings nil t))
-           (marker (cdr (assoc choice headings)))
+           ;; Same UI as `consult-org-heading', but returns the heading marker
+           (marker (progn
+                     (require 'consult-org)
+                     (consult--read (consult-org--headings nil nil nil)
+                                    :prompt "Link to heading: "
+                                    :category 'org-heading
+                                    :sort nil
+                                    :require-match t
+                                    :narrow (consult-org--narrow)
+                                    :state (consult--jump-preview)
+                                    :annotate #'consult-org--annotate
+                                    :lookup (apply-partially #'consult--lookup-prop 'org-marker))))
            (id (org-with-point-at marker (org-id-get-create)))
            (title (if region
                       (buffer-substring-no-properties (car region) (cdr region))
@@ -833,6 +840,11 @@ With an active region, replace it and use its text as the default description."
         (delete-region (car region) (cdr region))
         (goto-char (car region)))
       (insert (org-link-make-string (concat "id:" id) description))))
+  (defun org-heading-backlinks ()
+    "Search `org-directory' for links to the current heading's ID."
+    (interactive)
+    (let ((id (or (org-entry-get nil "ID") (user-error "Heading has no ID"))))
+      (consult-ripgrep org-directory (concat "id:" id))))
   :custom
   (org-id-track-globally t)
   (org-id-link-to-org-use-id 'create-if-interactive-and-no-custom-id)
