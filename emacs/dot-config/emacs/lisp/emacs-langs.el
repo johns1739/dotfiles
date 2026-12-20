@@ -145,7 +145,7 @@
   :hook
   (ledger-mode . whitespace-cleanup)
   (ledger-mode . ledger-flymake-enable)
-  (ledger-mode . ledger-mode-clean-buffer)
+  ;; (ledger-mode . ledger-mode-clean-buffer) ;; disable to keep the original file order to match checkbook
   (ledger-reconcile-mode . meow-mode-off)
   :custom
   (ledger-schedule-look-forward 20)
