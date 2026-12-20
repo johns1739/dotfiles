@@ -153,38 +153,6 @@
   :if (display-graphic-p)
   :after (request org markdown-mode copilot))
 
-(use-package denote ;; used to create references to org notes
-  :hook (dired-mode . denote-dired-mode) ;; Apply colours to Denote names in dired.
-  :bind ( :map global-leader-map
-          ("n d n" . denote)
-          ("n d r" . denote-rename-file)
-          ("n d R" . denote-rename-file-using-front-matter)
-          ("n d l" . denote-link)
-          ("n d b" . denote-backlinks)
-          ("n d d" . denote-dired)
-          ("n d g" . denote-grep))
-  :custom
-  (denote-directory (expand-file-name "denote/" org-directory))
-  (denote-date-prompt-use-org-read-date t)
-  (denote-save-buffers t)
-  :init
-  (with-eval-after-load 'org
-    (bind-keys :map org-mode-map
-               ("C-c n l" . denote-link-or-create)
-               ("C-c n /" . denote-find-link)
-               ("C-c n ?" . denote-find-backlink)
-               ("C-c n r" . denote-rename-file)
-               ("C-c n R" . denote-change-file-type-and-front-matter)))
-  (with-eval-after-load 'dired-mode
-    (bind-keys :map dired-mode-map
-               ("C-c C-n i" . denote-dired-link-marked-notes)
-               ("C-c C-n r" . denote-dired-rename-files)
-               ("C-c C-n k" . denote-dired-rename-marked-files-with-keywords)
-               ("C-c C-n R" . denote-dired-rename-marked-files-using-front-matter)))
-  :config
-  ;; nicer file name in mode-line
-  (denote-rename-buffer-mode t))
-
 (use-package denote-journal
   :disabled ;; not using denote
   :bind ( :map global-leader-map
