@@ -811,19 +811,27 @@
           ("C-c l" . org-insert-heading-link))
   :init
   (defun org-insert-heading-link ()
-    "Select a heading in the current buffer and insert an Org link to it."
+    "Select a heading in the current buffer and insert an Org link to it.
+With an active region, replace it and use its text as the default description."
     (interactive)
-    (let* ((headings (org-map-entries
+    (let* ((region (and (use-region-p)
+                        (cons (copy-marker (region-beginning)) (copy-marker (region-end)))))
+           (headings (org-map-entries
                       (lambda ()
                         (cons (org-format-outline-path (org-get-outline-path t) most-positive-fixnum nil "/")
                               (point-marker)))))
            (choice (completing-read "Link to heading: " headings nil t))
            (marker (cdr (assoc choice headings)))
            (id (org-with-point-at marker (org-id-get-create)))
-           (title (org-with-point-at marker
-                    (substring-no-properties
-                     (org-link-display-format (org-get-heading t t t t)))))
+           (title (if region
+                      (buffer-substring-no-properties (car region) (cdr region))
+                    (org-with-point-at marker
+                      (substring-no-properties
+                       (org-link-display-format (org-get-heading t t t t))))))
            (description (read-string "Description: " title)))
+      (when region
+        (delete-region (car region) (cdr region))
+        (goto-char (car region)))
       (insert (org-link-make-string (concat "id:" id) description))))
   :custom
   (org-id-track-globally t)
