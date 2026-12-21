@@ -5,7 +5,9 @@
   :demand
   :init
   (defvar-keymap global-leader-map :doc "Global leader keymap.")
+  (defvar-keymap quick-edit-map :doc "Keymap for copy/cut, line and region commands.")
   (keymap-set global-map "C-x SPC" global-leader-map)
+  (keymap-set global-map "M-Y" quick-edit-map)
   (keymap-set global-leader-map "g" goto-map)
   (keymap-set global-leader-map "s" search-map)
   (defun terminal-disable-background ()
@@ -60,6 +62,9 @@
     ([remap kill-sentence]      . kill-sexp)
     ([remap backward-sentence]  . backward-sexp)
     ([remap forward-sentence]   . forward-sexp))
+  ( :map quick-edit-map
+    ("F" . copy-absolute-file-name)
+    ("f" . copy-relative-file-name))
   ( :map global-leader-map
     ;; Modes
     ("m S" . auto-save-visited-mode)
@@ -68,9 +73,6 @@
     ("m v" . visual-line-mode)
     ;; Open Apps
     ("o c" . calendar)
-    ;; Copy/Paste
-    ("y F" . copy-absolute-file-name)
-    ("y f" . copy-relative-file-name)
     ;; Settings (Look & Feel)
     (", +" . global-text-scale-adjust)
     (", ," . open-custom-file)

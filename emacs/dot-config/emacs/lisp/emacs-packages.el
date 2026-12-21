@@ -20,15 +20,15 @@
 
 (use-package avy
   :bind (([remap goto-line] . avy-goto-line)
-         :map global-leader-map
-         ("y p" . avy-copy-line)
-         ("y P" . avy-copy-region)
-         ("y g" . avy-move-line) ;; g for grab
-         ("y G" . avy-move-region) ;; G for Grab
-         ("y k" . avy-kill-whole-line)
-         ("y K" . avy-kill-region)
-         ("y y" . avy-kill-ring-save-whole-line)
-         ("y Y" . avy-kill-ring-save-region)
+         :map quick-edit-map
+         ("p" . avy-copy-line)
+         ("P" . avy-copy-region)
+         ("g" . avy-move-line) ;; g for grab
+         ("G" . avy-move-region) ;; G for Grab
+         ("k" . avy-kill-whole-line)
+         ("K" . avy-kill-region)
+         ("y" . avy-kill-ring-save-whole-line)
+         ("Y" . avy-kill-ring-save-region)
          :map isearch-mode-map
          ("M-g" . avy-isearch)
          :map goto-map
@@ -232,8 +232,8 @@
 (use-package denote ;; used to create references to org notes
   :hook (dired-mode . denote-dired-mode) ;; Apply colours to Denote names in dired.
   :bind ( :map global-leader-map
-          ("n d n" . denote-open-or-create)
-          ("n d N" . denote)
+          ("n d SPC" . denote-open-or-create)
+          ("n d n" . denote)
           ("n d r" . denote-rename-file)
           ("n d R" . denote-rename-file-using-front-matter)
           ("n d l" . denote-link)
