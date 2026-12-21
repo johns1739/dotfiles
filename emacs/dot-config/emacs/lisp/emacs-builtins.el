@@ -706,6 +706,7 @@
   ( :map global-map
     ("M-i" . completion-at-point)))
 
+;; TODO: Better bindings when in org-mode, don't override existing bindings e.g. M-n / M-p
 (use-package org ;; org-mode
   :ensure nil
   :hook
@@ -903,9 +904,14 @@ With an active region, replace it and use its text as the default description."
   :init
   (keymap-set global-leader-map "p" project-prefix-map)
   (defun project-add-switch-command (command name &optional key)
-    "Add COMMAND with NAME and KEY to `project-switch-commands' and keep sorted."
-    (add-to-list 'project-switch-commands (if key (list command name key) (list command name)))
-    (sort project-switch-commands (lambda (a b) (string< (cadr a) (cadr b)))))
+    "Add COMMAND with NAME and KEY to `project-switch-commands' and keep sorted.
+An existing entry on the same KEY (a character) is replaced."
+    (let ((new (if key (list command name key) (list command name))))
+      (setq project-switch-commands
+            (sort (cons new
+                        (seq-remove (lambda (entry) (or (equal entry new) (and key (eql key (nth 2 entry)))))
+                                    project-switch-commands))
+                  (lambda (a b) (string< (cadr a) (cadr b)))))))
   (defun project-directory ()
     "Current project directory."
     (let ((project (project-current)))

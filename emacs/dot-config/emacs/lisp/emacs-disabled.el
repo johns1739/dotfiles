@@ -7,7 +7,7 @@
   :commands (agent-shell)
   :init
   (with-eval-after-load 'project
-    (project-add-switch-command 'agent-shell "Agent" "I"))
+    (project-add-switch-command 'agent-shell "Agent" ?I))
   :bind ( :map global-leader-map
           ("I" . agent-shell))
   :custom
@@ -206,7 +206,7 @@
           ("M-o" . other-window))
   :init
   (with-eval-after-load 'project
-    (project-add-switch-command 'eat-project "Eat" "t"))
+    (project-add-switch-command 'eat-project "Eat" ?t))
   :custom
   (eat-enable-auto-line-mode nil) ;; more intuitive to use semi-char mode
   (eat-kill-buffer-on-exit t)
@@ -760,7 +760,7 @@
   (vterm-max-scrollback 100000) ;; can't go higher than this
   :config
   (with-eval-after-load 'project
-    (project-add-switch-command 'vterm-project "vTerm" "t"))
+    (project-add-switch-command 'vterm-project "vTerm" ?t))
   (add-to-list 'display-buffer-alist
                '("\\*.*vterm\\*" (display-buffer-reuse-mode-window display-buffer-pop-up-window))))
 

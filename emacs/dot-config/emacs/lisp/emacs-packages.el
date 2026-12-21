@@ -36,6 +36,12 @@
          ("g" . avy-goto-char-2)))
 
 (use-package beacon
+  :custom
+  (beacon-blink-delay 0.4)
+  (beacon-blink-duration 0.4)
+  (beacon-blink-when-focused t)
+  (beacon-color 0.4)
+  (beacon-size 60)
   :config
   (beacon-mode 1))
 
@@ -78,7 +84,7 @@
   :commands (claude-code-ide-dwim claude-code-ide-dwim-global)
   :init
   (with-eval-after-load 'project
-    (project-add-switch-command #'claude-code-ide-dwim "Claude" "a"))
+    (project-add-switch-command #'claude-code-ide-dwim "Claude" ?a))
   (with-eval-after-load 'claude-code-ide-transient
     (transient-insert-suffix 'claude-code-ide-menu "s"
       '("SPC" "Switch to Session" claude-code-ide-list-sessions))
@@ -181,8 +187,8 @@
   (xref-show-definitions-function #'consult-xref)
   :config
   (with-eval-after-load 'project
-    (project-add-switch-command 'consult-project-buffer "Buffer" "SPC")
-    (project-add-switch-command 'consult-ripgrep "Search" "s"))
+    (project-add-switch-command 'consult-project-buffer "Buffer" ?\s)
+    (project-add-switch-command 'consult-ripgrep "Search" ?s))
   (if (executable-find "fd") ;; faster version
       (bind-keys :map search-map
                  ("f" . consult-fd))))
@@ -376,7 +382,7 @@
   (ghostel-mode . meow-mode-off)
   :init
   (with-eval-after-load 'project
-    (project-add-switch-command #'ghostel-project "Ghostel" "t")))
+    (project-add-switch-command #'ghostel-project "Ghostel" ?e)))
 
 (use-package git-link
   :commands (git-link git-link-dispatch)
@@ -527,7 +533,7 @@
           ("C-o" . magit-diff-visit-file-other-window))
   :init
   (with-eval-after-load 'project
-    (project-add-switch-command 'magit-project-status "Magit" "j"))
+    (project-add-switch-command 'magit-project-status "Magit" ?j))
   :custom
   (magit-blame-echo-style 'headings)
   (magit-bury-buffer-function 'magit-restore-window-configuration)
