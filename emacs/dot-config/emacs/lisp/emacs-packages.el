@@ -298,7 +298,16 @@
 (use-package docker
   :if (executable-find "docker")
   :bind ( :map global-leader-map
-          ("o k" . docker)))
+          ("o k" . docker))
+  :custom
+  ;; Status is required: docker.el uses it for row faces and counts
+  (docker-container-columns
+   '((:name "Image" :width 15 :template "{{ json .Image }}" :sort nil :format nil)
+     (:name "Created" :width 23 :template "{{ json .CreatedAt }}" :sort nil
+            :format (lambda (x) (format-time-string "%F %T" (date-to-time x))))
+     (:name "Status" :width 20 :template "{{ json .Status }}" :sort nil :format nil)
+     (:name "Ports" :width 10 :template "{{ json .Ports }}" :sort nil :format nil)
+     (:name "Names" :width 10 :template "{{ json .Names }}" :sort nil :format nil))))
 
 (use-package dumb-jump
   :commands (dumb-jump-xref-activate)
@@ -745,6 +754,18 @@
   (completion-category-overrides '((file (styles partial-completion))))
   (completion-pcm-leading-wildcard t)
   (completion-styles '(orderless basic)))
+
+(use-package org-remark
+  :bind ( :map global-map
+          ("C-c n m" . org-remark-mark)
+          :map global-leader-map
+          ("n m" . org-remark-mark)
+          ("n M" . org-remark-global-tracking-mode)
+          :map org-remark-mode-map
+          ("C-c n o" . org-remark-open)
+          ("C-c n ]" . org-remark-view-next)
+          ("C-c n [" . org-remark-view-prev)
+          ("C-c n r" . org-remark-remove)))
 
 (use-package pinentry ;; allows for secure entry of passphrases requested by GnuPG
   :after magit

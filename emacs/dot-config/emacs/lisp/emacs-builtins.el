@@ -167,6 +167,8 @@
   (modify-coding-system-alist 'file "" 'utf-8)
   (setq-default cursor-type 'bar)
   (setq-default indent-tabs-mode nil) ;; use spaces instead of tabs
+  ;; "…" renders two columns wide in the font, misaligning truncated tables
+  (setq truncate-string-ellipsis "...")
   ;; (desktop-save-mode t) ;; CPU heavy when loading many buffers under LSP
   (electric-indent-mode t)
   (column-number-mode -1)
@@ -566,12 +568,11 @@
      try-expand-line-all-buffers
      try-expand-dabbrev-visible
      try-expand-dabbrev
-     ;; try-expand-list-all-buffers
      try-expand-dabbrev-all-buffers
      ;; try-expand-whole-kill ;; use M-y instead
-     ;; try-expand-dabbrev-from-kill
-     try-complete-file-name-partially
-     try-complete-file-name))
+     ;; try-expand-dabbrev-from-kill ;; use M-y instead
+     try-complete-file-name
+     try-complete-file-name-partially))
   :init
   (defun hippie-expand-case-fold-advice (orig-fun &rest args)
     "Try to do case-sensitive matching (not effective with all functions)."
@@ -717,7 +718,8 @@
   ( :map global-leader-map
     ("n a" . org-agenda)
     ("n L" . org-store-link)
-    ("n m" . org-mark-ring-goto)
+    ("n ," . org-mark-ring-goto)
+    ("n <" . org-mark-ring-push)
     ("n s" . consult-org-grep)
     ("n t" . org-todo-list)
     ("n T" . org-cycle-agenda-directories))
@@ -748,6 +750,7 @@
   (org-deadline-warning-days 14)
   (org-directory "~/Documents/notes")
   (org-enforce-todo-dependencies t)
+  (org-enforce-todo-checkbox-dependencies t)
   (org-src-content-indentation 0)
   (org-fold-catch-invisible-edits 'show-and-error)
   (org-hide-block-startup t)
@@ -763,7 +766,7 @@
   (org-startup-folded 'content)
   (org-startup-indented t)
   (org-tags-column -80)
-  (org-use-fast-todo-selection 'auto)
+  (org-use-fast-todo-selection 'expert)
   (org-agenda-sorting-strategy
    '((agenda habit-down time-up urgency-down category-keep)
      (todo deadline-up habit-up urgency-down category-keep) ;; better to not keep tasks jumping around.
