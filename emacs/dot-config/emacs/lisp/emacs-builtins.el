@@ -750,7 +750,7 @@
   (org-deadline-warning-days 14)
   (org-directory "~/Documents/notes")
   (org-enforce-todo-dependencies t)
-  (org-enforce-todo-checkbox-dependencies t)
+  (org-enforce-todo-checkbox-dependencies nil)
   (org-src-content-indentation 0)
   (org-fold-catch-invisible-edits 'show-and-error)
   (org-hide-block-startup t)
