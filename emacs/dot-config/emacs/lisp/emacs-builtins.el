@@ -718,9 +718,6 @@
   ( :map global-leader-map
     ("n a" . org-agenda)
     ("n L" . org-store-link)
-    ("n ," . org-mark-ring-goto)
-    ("n <" . org-mark-ring-push)
-    ("n s" . consult-org-grep)
     ("n t" . org-todo-list)
     ("n T" . org-cycle-agenda-directories))
   ( :map org-mode-map
@@ -774,10 +771,6 @@
   :init
   (defun org-mode-setup ()
     (electric-indent-local-mode -1))
-  (defun consult-org-grep ()
-    "Search org directory."
-    (interactive)
-    (consult-ripgrep (expand-file-name org-directory user-emacs-directory)))
   (defvar org-agenda-directories '()
     "List of directories to toggle for org-agenda-files.")
   (defun org-cycle-agenda-directories ()

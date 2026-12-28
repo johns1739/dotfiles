@@ -136,8 +136,8 @@
    ([remap yank-from-kill-ring]           . consult-yank-from-kill-ring)
    ([remap yank-pop]                      . consult-yank-pop))
   ( :map global-leader-map
-    ("d SPC"                              . consult-flymake)
-    ("n SPC"                              . consult-org-agenda)
+    ("d SPC" . consult-flymake)
+    ("n SPC" . consult-org-agenda)
     ;; Emacs settings
     (", SPC"                              . consult-emacs-packages)
     (", m"                                . consult-minor-mode-menu)
@@ -219,12 +219,17 @@
   (add-to-list 'savehist-additional-variables 'corfu-history))
 
 (use-package dashboard
-  :demand
   :if (daemonp) ;; Better when used w/ emacs server.
+  :demand
   :custom
   (initial-buffer-choice 'dashboard-open)
   (dashboard-center-content t)
   (dashboard-vertically-center-content t)
+  (dashboard-items '((agenda    . 5)
+                     (recents   . 5)
+                     (projects  . 5)
+                     (bookmarks . 5)
+                     (registers . 5)))
   :config
   (dashboard-setup-startup-hook))
 
@@ -239,39 +244,32 @@
 (use-package denote ;; used to create references to org notes
   :hook (dired-mode . denote-dired-mode) ;; Apply colours to Denote names in dired.
   :bind ( :map global-leader-map
-          ("n d SPC" . denote-open-or-create)
-          ("n d n" . denote)
-          ("n d r" . denote-rename-file)
-          ("n d R" . denote-rename-file-using-front-matter)
-          ("n d l" . denote-link)
-          ("n d b" . denote-backlinks)
-          ("n d d" . denote-dired)
-          ("n d g" . denote-grep))
+          ("n n" . denote-open-or-create)
+          ("n N" . denote)
+          ("n d" . denote-dired)
+          ("n g" . denote-grep))
+  :init
+  (with-eval-after-load 'org-capture
+    (add-to-list 'org-capture-templates
+                 '("d" "Denote" plain (file denote-last-path) #'denote-org-capture :kill-buffer t)))
+  (with-eval-after-load 'org
+    (bind-keys :map org-mode-map
+               ("C-c C-n l" . denote-link-or-create)
+               ("C-c C-n /" . denote-find-link)
+               ("C-c C-n ?" . denote-find-backlink)
+               ("C-c C-n r" . denote-rename-file)
+               ("C-c C-n R" . denote-change-file-type-and-front-matter)))
+  (with-eval-after-load 'dired-mode
+    (bind-keys :map dired-mode-map
+               ("C-c C-n i" . denote-dired-link-marked-notes)
+               ("C-c C-n k" . denote-dired-rename-marked-files-with-keywords)
+               ("C-c C-n r" . denote-dired-rename-files)
+               ("C-c C-n R" . denote-dired-rename-marked-files-using-front-matter)))
   :custom
   (denote-directory (expand-file-name "denote/" org-directory))
   (denote-date-prompt-use-org-read-date t)
   (denote-save-buffers t)
   (denote-sort-dired-extra-prompts nil)
-  :init
-  (with-eval-after-load 'org-capture
-    (add-to-list 'org-capture-templates
-                 '("d" "Denote" plain
-                   (file denote-last-path)
-                   #'denote-org-capture
-                   :kill-buffer t)))
-  (with-eval-after-load 'org
-    (bind-keys :map org-mode-map
-               ("C-c n l" . denote-link-or-create)
-               ("C-c n /" . denote-find-link)
-               ("C-c n ?" . denote-find-backlink)
-               ("C-c n r" . denote-rename-file)
-               ("C-c n R" . denote-change-file-type-and-front-matter)))
-  (with-eval-after-load 'dired-mode
-    (bind-keys :map dired-mode-map
-               ("C-c C-n i" . denote-dired-link-marked-notes)
-               ("C-c C-n r" . denote-dired-rename-files)
-               ("C-c C-n k" . denote-dired-rename-marked-files-with-keywords)
-               ("C-c C-n R" . denote-dired-rename-marked-files-using-front-matter)))
   :config
   ;; nicer file name in mode-line
   (denote-rename-buffer-mode t))
