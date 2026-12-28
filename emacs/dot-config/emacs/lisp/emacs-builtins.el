@@ -1090,11 +1090,38 @@ An existing entry on the same KEY (a character) is replaced."
   :defer
   :custom
   (treesit-font-lock-level 4)
-  (treesit-enabled-modes t)
-  (treesit-auto-install-grammar 'ask)
-  (treesit-language-source-alist
-   '((janet-simple "https://github.com/sogaiu/tree-sitter-janet-simple")
-     (make "https://github.com/alemuller/tree-sitter-make"))))
+  :init
+  (defvar treesit-install-directory (expand-cache-path "treesit/langs")
+    "Treesit installation directory of langs.")
+  (defun treesit-install-with-cache-dir (orig-fn lang &optional out-dir)
+    (funcall orig-fn lang treesit-install-directory))
+  :config
+  (add-to-list 'treesit-extra-load-path treesit-install-directory)
+  (advice-add 'treesit-install-language-grammar :around #'treesit-install-with-cache-dir)
+  (setq treesit-language-source-alist
+        '((bash "https://github.com/tree-sitter/tree-sitter-bash" "master" "src")
+          (c "https://github.com/tree-sitter/tree-sitter-c")
+          (css "https://github.com/tree-sitter/tree-sitter-css")
+          (dockerfile "https://github.com/camdencheek/tree-sitter-dockerfile" "main" "src")
+          (elixir "https://github.com/elixir-lang/tree-sitter-elixir" "main" "src")
+          (go "https://github.com/tree-sitter/tree-sitter-go")
+          (gomod "https://github.com/camdencheek/tree-sitter-go-mod")
+          (heex "https://github.com/phoenixframework/tree-sitter-heex")
+          (janet-simple "https://github.com/sogaiu/tree-sitter-janet-simple")
+          (javascript "https://github.com/tree-sitter/tree-sitter-javascript" "master" "src")
+          (jsdoc "https://github.com/tree-sitter/tree-sitter-jsdoc" "master" "src")
+          (json "https://github.com/tree-sitter/tree-sitter-json")
+          (make "https://github.com/alemuller/tree-sitter-make")
+          (markdown "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown/src")
+          (markdown-inline "https://github.com/tree-sitter-grammars/tree-sitter-markdown" "split_parser" "tree-sitter-markdown-inline/src")
+          (python "https://github.com/tree-sitter/tree-sitter-python")
+          (ruby "https://github.com/tree-sitter/tree-sitter-ruby" "master" "src")
+          (rust "https://github.com/tree-sitter/tree-sitter-rust" "master" "src")
+          (toml "https://github.com/ikatyang/tree-sitter-toml" "master" "src")
+          (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "master" "tsx/src")
+          (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "master" "typescript/src")
+          (vue "https://github.com/ikatyang/tree-sitter-vue")
+          (yaml "https://github.com/tree-sitter-grammars/tree-sitter-yaml" "master" "src"))))
 
 (use-package uniquify
   :ensure nil

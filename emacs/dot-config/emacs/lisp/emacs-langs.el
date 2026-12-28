@@ -15,15 +15,6 @@
       (ajrepl))
     (ajrepl-switch-to-repl)))
 
-(use-package c-ts-mode
-  :ensure nil
-  :mode "\\.[ch]\\'"
-  :config
-  (with-eval-after-load 'eglot
-    (add-to-list 'eglot-server-programs
-                 '((c-mode c-ts-mode c++-mode c++-ts-mode objc-mode)
-                   . ("clangd" "--background-index" "--completion-style=detailed")))))
-
 (use-package conf-mode
   :ensure nil
   :hook
@@ -285,9 +276,6 @@
   :vc (:url "https://github.com/8uff3r/vue-ts-mode")
   :mode "\\.vue\\'"
   :init
-  (with-eval-after-load 'treesit
-    (add-to-list 'treesit-language-source-alist
-                 '(vue "https://github.com/ikatyang/tree-sitter-vue")))
   (defun vue-eglot-tsdk-option ()
     (let* ((npm-root (string-trim (shell-command-to-string "npm root -g")))
            (tsdk-path (concat npm-root "/typescript/lib")))
