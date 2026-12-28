@@ -149,6 +149,7 @@
     ("x k"                                . consult-keep-lines)
     ("x f"                                . flush-lines)
     ("x s"                                . sort-lines)
+    ("x S"                                . reverse-region)
     ("x u"                                . delete-duplicate-lines))
   ( :map minibuffer-mode-map
     ("C-r"                                . consult-history))

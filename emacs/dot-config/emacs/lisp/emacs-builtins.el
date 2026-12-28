@@ -957,10 +957,10 @@ An existing entry on the same KEY (a character) is replaced."
   :hook (rmail-show-message . goto-address-mode)
   :custom
   (rmail-confirm-expunge nil)
-  (rmail-summary-address-width 12)
   (rmail-summary-line-count-flag nil)
   (rmail-summary-recipient-function #'rmail-summary-recipient-me)
   :config
+  (setopt rmail-summary-address-width 12) ;; loads from rmailsum.el
   (defconst rmail-summary-date-width 13
     "Width of the summary date column; fits \"12/31 12:00pm\".")
   (defun rmail-summary-reformat (summary)
