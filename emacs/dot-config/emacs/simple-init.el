@@ -7,7 +7,10 @@
 
 ;;; Settings
 
-(setopt use-short-answers t
+(setopt inhibit-startup-message t
+        initial-scratch-message nil
+        initial-major-mode 'fundamental-mode
+        use-short-answers t
         confirm-kill-emacs 'y-or-n-p
         fill-column 100
         tab-width 4
