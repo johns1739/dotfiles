@@ -1,6 +1,6 @@
-;;; simple-init.el --- Minimal builtins-only terminal init  -*- lexical-binding: t; -*-
+;;; minimal-init.el --- Minimal builtins-only terminal init  -*- lexical-binding: t; -*-
 
-;; Self-contained: copy to a machine as ~/.emacs.d/init.el (or run `emacs -nw -q -l simple-init.el').
+;; Self-contained: copy to a machine as ~/.emacs.d/init.el (or run `emacs -nw -q -l minimal-init.el').
 ;; Built-in packages only. Requires Emacs 30+.
 
 (setq custom-file (locate-user-emacs-file "custom.el"))
@@ -112,5 +112,5 @@
 
 (load custom-file :no-error-if-file-missing)
 
-(provide 'simple-init)
-;;; simple-init.el ends here
+(provide 'minimal-init)
+;;; minimal-init.el ends here
