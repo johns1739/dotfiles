@@ -266,11 +266,12 @@
                ("C-c C-n r" . denote-dired-rename-files)
                ("C-c C-n R" . denote-dired-rename-marked-files-using-front-matter)))
   :custom
-  (denote-directory (expand-file-name "denote/" org-directory))
   (denote-date-prompt-use-org-read-date t)
   (denote-save-buffers t)
   (denote-sort-dired-extra-prompts nil)
   :config
+  (require 'org)
+  (setopt denote-directory (expand-file-name "denote/" org-directory))
   ;; nicer file name in mode-line
   (denote-rename-buffer-mode t))
 

@@ -8,8 +8,6 @@
 ;;; Settings
 
 (setopt inhibit-startup-message t
-        initial-scratch-message nil
-        initial-major-mode 'fundamental-mode
         use-short-answers t
         confirm-kill-emacs 'y-or-n-p
         fill-column 100
@@ -57,6 +55,7 @@
         uniquify-buffer-name-style 'forward
         show-paren-delay 0
         ibuffer-expert t
+        xterm-extra-capabilities '(setSelection getSelection)
         recentf-max-saved-items 300)
 
 ;; Hippie expand
@@ -73,6 +72,7 @@
 ;;; Modes
 
 (menu-bar-mode -1)
+(delete-selection-mode 1)
 (xterm-mouse-mode 1)
 (global-auto-revert-mode 1)
 (global-so-long-mode 1)
@@ -81,13 +81,16 @@
 (save-place-mode 1)
 (which-key-mode 1)
 (global-completion-preview-mode 1)
-
-;;; Hooks
-
-(dolist (hook '(dired-mode-hook special-mode-hook compilation-mode-hook))
-  (add-hook hook #'hl-line-mode))
+(column-number-mode 1)
+(column-number-mode 1)
+(global-display-line-numbers-mode 1)
 
 ;;; Keys
+
+(defun open-custom-file ()
+  "Visit `custom-file'."
+  (interactive)
+  (find-file custom-file))
 
 (keymap-global-set "M-l" #'downcase-dwim)
 (keymap-global-set "M-u" #'upcase-dwim)
@@ -100,8 +103,11 @@
 (keymap-global-set "M-i" #'completion-at-point)
 (keymap-global-set "M-I" #'hippie-expand)
 (keymap-global-set "<remap> <list-buffers>" #'ibuffer)
+(keymap-global-set "M-?" #'help-command)
 
 (keymap-set goto-map "SPC" #'switch-to-buffer)
+(keymap-set goto-map ";" #'scratch-buffer)
+(keymap-set goto-map "," #'open-custom-file)
 (keymap-set search-map "r" #'recentf-open)
 
 (load custom-file :no-error-if-file-missing)
