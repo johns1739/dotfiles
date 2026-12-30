@@ -9,7 +9,9 @@ function __git_sync_repo --argument-names repo_path --description "Fetch and fas
         return
     end
 
-    git_fetch $repo_path
+    if not git_fetch $repo_path
+        print_error "FAILED (git-fetch): $repo_path"
+    end
 
     if git_fast_forward_with_stash $repo_path
         print_success "SYNC: $repo_path"

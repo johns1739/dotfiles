@@ -174,9 +174,9 @@
   (column-number-mode -1)
   (global-so-long-mode t)
   (file-name-shadow-mode t)
-  (line-number-mode t)
+  (line-number-mode t))
   ;; (repeat-mode t) ;; Sometimes gets in the way.
-  (window-divider-mode t))
+
 
 (use-package abbrev
   :disabled ;; yasnippet much better
@@ -1150,6 +1150,7 @@ An existing entry on the same KEY (a character) is replaced."
   :custom
   (split-width-threshold (* fill-column 2))
   (split-height-threshold 60)
+  (window-divider-mode nil) ;; vertical bar looks ugly depending on color scheme.
   :init
   (keymap-set goto-map "w" window-prefix-map) ;; best ergonomic binding g-w.
   (defun split-window-below-and-jump ()

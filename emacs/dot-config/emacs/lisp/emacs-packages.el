@@ -316,12 +316,6 @@
   ;; (setopt dumb-jump-debug t)
   (add-hook 'xref-backend-functions #'dumb-jump-xref-activate))
 
-;; color-schemes
-(use-package ef-themes :defer)
-(use-package modus-themes :defer)
-(use-package standard-themes :defer)
-(use-package doric-themes :defer)
-
 (use-package elfeed
   :commands (elfeed)
   :bind ( :map global-leader-map
