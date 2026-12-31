@@ -3,11 +3,14 @@
 ;; Self-contained: copy to a machine as ~/.emacs.d/init.el (or run `emacs -nw -q -l minimal-init.el').
 ;; Built-in packages only. Requires Emacs 30+.
 
-(setq custom-file (locate-user-emacs-file "custom.el"))
+(setq custom-file (locate-user-emacs-file "minimal-custom.el"))
 
 ;;; Settings
 
 (setopt inhibit-startup-message t
+        warning-minimum-level :error
+        visible-bell nil
+        ring-bell-function 'ignore
         use-short-answers t
         confirm-kill-emacs 'y-or-n-p
         fill-column 100
