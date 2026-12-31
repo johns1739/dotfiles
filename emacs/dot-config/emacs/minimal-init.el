@@ -1,4 +1,4 @@
-;;; minimal-init.el --- Minimal builtins-only terminal init  -*- lexical-binding: t; -*-
+;;; minimal-init.el --- Minimal builtins-only terminal init -*- lexical-binding: t; -*-
 
 ;; Self-contained: copy to a machine as ~/.emacs.d/init.el (or run `emacs -nw -q -l minimal-init.el').
 ;; Built-in packages only. Requires Emacs 30+.
@@ -37,7 +37,6 @@
         completion-auto-select 'second-tab
         completion-show-help nil
         completions-format 'one-column
-        completion-cycle-threshold 3
         completions-detailed t)
 
 ;; Backups and auto-saves
@@ -95,9 +94,6 @@
   (interactive)
   (find-file custom-file))
 
-(keymap-global-set "M-l" #'downcase-dwim)
-(keymap-global-set "M-u" #'upcase-dwim)
-(keymap-global-set "M-c" #'capitalize-dwim)
 (keymap-global-set "M-j" #'join-line)
 (keymap-global-set "M-J" #'duplicate-line)
 (keymap-global-set "M-n" #'forward-paragraph)
@@ -108,11 +104,21 @@
 (keymap-global-set "<remap> <list-buffers>" #'ibuffer)
 (keymap-global-set "M-?" #'help-command)
 
+(keymap-global-set "C-x SPC" goto-map)
 (keymap-set goto-map "SPC" #'switch-to-buffer)
 (keymap-set goto-map ";" #'scratch-buffer)
 (keymap-set goto-map "," #'open-custom-file)
+
+(keymap-set goto-map "s" search-map)
 (keymap-set search-map "r" #'recentf-open)
 
+(keymap-set prog-mode-map "<remap> <kill-sentence>" #'kill-sexp)
+(keymap-set prog-mode-map "<remap> <backward-sentence>" #'backward-sexp)
+(keymap-set prog-mode-map "<remap> <forward-sentence>" #'forward-sexp)
+
+;; Custom Example
+;; (load-theme 'wombat :no-confirm)
+;; (set-face-background 'default "unspecified-bg")
 (load custom-file :no-error-if-file-missing)
 
 (provide 'minimal-init)
