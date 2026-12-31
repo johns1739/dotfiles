@@ -1,0 +1,8 @@
+# -*- mode: conf-space -*-
+
+command = /opt/homebrew/bin/fish
+working-directory = ~/Projects
+font-size = 15
+theme = dark:Rose Pine,light:Dawnfox
+background-opacity = 0.8
+font-family = "Iosevka Term"

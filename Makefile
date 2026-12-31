@@ -90,7 +90,7 @@ install-cargo:
 install-cargo-deps:
 	cargo install emacs-lsp-booster
 
-CONFIGS := claude emacs fish ghostty git psql neomutt
+CONFIGS := claude emacs fish ghostty git psql
 FOLDED_CONFIGS := emacs-snippets # To fold means to symlink to folder.
 
 install-configs:
