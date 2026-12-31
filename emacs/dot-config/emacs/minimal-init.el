@@ -62,31 +62,31 @@
         recentf-max-saved-items 300)
 
 ;; Hippie expand
-(setopt hippie-expand-try-functions-list
-        '(try-expand-list
-          try-expand-line
-          try-expand-line-all-buffers
-          try-expand-dabbrev-visible
-          try-expand-dabbrev
-          try-expand-dabbrev-all-buffers
-          try-complete-file-name
-          try-complete-file-name-partially))
+(with-eval-after-load 'hippie-expand
+  (setopt hippie-expand-try-functions-list
+          '(try-expand-list
+            try-expand-line
+            try-expand-line-all-buffers
+            try-expand-dabbrev-visible
+            try-expand-dabbrev
+            try-expand-dabbrev-all-buffers
+            try-complete-file-name
+            try-complete-file-name-partially)))
 
 ;;; Modes
 
-(menu-bar-mode -1)
+(column-number-mode 1)
 (delete-selection-mode 1)
-(xterm-mouse-mode 1)
 (global-auto-revert-mode 1)
-(global-so-long-mode 1)
-(recentf-mode 1)
-(savehist-mode 1)
-(save-place-mode 1)
-(which-key-mode 1)
 (global-completion-preview-mode 1)
-(column-number-mode 1)
-(column-number-mode 1)
 (global-display-line-numbers-mode 1)
+(global-so-long-mode 1)
+(menu-bar-mode -1)
+(recentf-mode 1)
+(save-place-mode 1)
+(savehist-mode 1)
+(which-key-mode 1)
+(xterm-mouse-mode 1)
 
 ;;; Keys
 
